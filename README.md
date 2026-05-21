@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Make LinkedIn Weird — Website
 
-## Getting Started
+A zine-flavored marketing site for the *Make LinkedIn Weird* cohort. Built so it doesn't look like every other AI-generated SaaS landing page.
 
-First, run the development server:
+- Next.js 16 (App Router) + TypeScript + Tailwind v4
+- Custom theme tokens (paper cream, ink, pink, blue, yellow) — no gradients
+- Editorial typography pair: Fraunces (display) + Space Grotesk (sans) + Caveat (hand) + JetBrains Mono
+- Hand-drawn SVG accents (marker underlines, scribbles, stars, bursts, arrows)
+- Polaroid-style testimonials, marquee tickers, asymmetric magazine grids
+- `/api/subscribe` route handler for the email capture form
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Email capture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The form posts to `app/api/subscribe/route.ts`.
 
-## Learn More
+- In **production**, set `SUBSCRIBE_WEBHOOK_URL` to your list provider's webhook
+  (Buttondown / ConvertKit / Loops / Zapier / etc). The handler POSTs
+  `{ email, name, source }` to that URL.
+- In **development** (no env var set), submissions are appended to
+  `.subscribers.local.jsonl` in the project root so you can test the form
+  end-to-end without external services. That file is git-ignored.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push this folder to a GitHub repo.
+2. Go to [vercel.com/new](https://vercel.com/new), import the repo. Framework
+   preset: **Next.js**. No build overrides needed.
+3. (Optional) Add `SUBSCRIBE_WEBHOOK_URL` in Project Settings → Environment Variables.
+4. Deploy. Vercel will give you a `*.vercel.app` URL immediately; add a
+   custom domain whenever.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+app/
+  layout.tsx             root layout — fonts, metadata
+  page.tsx               composes the marketing page
+  globals.css            theme tokens, paper texture, marquee + wobble animations
+  api/subscribe/route.ts POST handler for email capture
+  components/
+    chrome.tsx           Masthead, Marquee, MarqueePink, Footer
+    hero.tsx             "Make LinkedIn weird again." hero
+    boring.tsx           "LinkedIn is boring." pull-quote spread
+    benefits.tsx         numbered editorial list
+    stories.tsx          polaroid testimonial wall
+    results.tsx          fake LinkedIn analytics charts with margin notes
+    details.tsx          "what's in the box" + course details flyer
+    faq.tsx              Q&A column
+    signup.tsx           email form (client component)
+    decor.tsx            SVG accents — MarkerUnderline, Scribble, Star, etc.
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Editing copy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All copy lives in the component files. To change the cohort dates, edit
+`app/components/details.tsx`. To change testimonials, edit
+`app/components/stories.tsx`. To change FAQ, edit `app/components/faq.tsx`.
+
+## Design intent
+
+If you find yourself adding rounded-2xl cards, lavender→pink hero gradients, or
+"Built with ❤︎" floating-orb hero sections, you have wandered off the
+reservation. Slow down, breathe, and go look at the founder's LinkedIn banner.

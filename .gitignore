@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local subscribe log (dev-only)
+.subscribers.local.jsonl
+

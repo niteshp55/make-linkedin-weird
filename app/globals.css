@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #f1e8d4;
+  --color-paper-deep: #e6d9bb;
+  --color-cream: #faf3e0;
+  --color-ink: #161311;
+  --color-ink-soft: #4a3f37;
+  --color-pink: #ff2d7f;
+  --color-pink-soft: #ffd2e2;
+  --color-blue: #2a3bff;
+  --color-blue-soft: #c8ceff;
+  --color-yellow: #ffd83a;
+  --color-red: #e63a1a;
+
+  --font-display: var(--font-display), "Times New Roman", serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+  --font-hand: var(--font-hand), "Comic Sans MS", cursive;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light only;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  /* paper stippling — noise dots, not a decorative gradient */
+  background-image:
+    radial-gradient(rgba(22, 19, 17, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(22, 19, 17, 0.03) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+}
+
+::selection {
+  background: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+*:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 2px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee-track-rev { animation: marquee 52s linear infinite reverse; }
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+.wobble { animation: wobble 6s ease-in-out infinite; }
+
+@keyframes blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0; }
+}
+.blink { animation: blink 1.1s steps(1) infinite; }
+
+.paper-card {
+  background: var(--color-cream);
+  box-shadow:
+    1px 1px 0 var(--color-ink),
+    3px 3px 0 var(--color-ink),
+    5px 5px 0 var(--color-ink);
+  border: 2px solid var(--color-ink);
+}
+
+.ink-border { border: 2px solid var(--color-ink); }
+.ink-shadow { box-shadow: 4px 4px 0 var(--color-ink); }
+.ink-shadow-pink { box-shadow: 4px 4px 0 var(--color-pink); }
+.ink-shadow-blue { box-shadow: 4px 4px 0 var(--color-blue); }
+
+.highlight-yellow {
+  background-image: linear-gradient(transparent 55%, var(--color-yellow) 55%, var(--color-yellow) 92%, transparent 92%);
+  padding: 0 0.15em;
+}
+
+.tape {
+  position: absolute;
+  width: 6rem;
+  height: 1.5rem;
+  background: rgba(255, 216, 58, 0.55);
+  border-left: 1px dashed rgba(0,0,0,0.15);
+  border-right: 1px dashed rgba(0,0,0,0.15);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
 }
