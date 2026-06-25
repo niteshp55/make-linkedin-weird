@@ -12,7 +12,7 @@ export function Masthead() {
             <span className="text-pink">.</span>
           </span>
           <span className="ml-3 hidden border-l-2 border-ink/30 pl-3 font-mono text-[10px] uppercase tracking-widest text-ink-soft lg:inline">
-            Issue №01 · Cohort Two
+            Issue №01
           </span>
         </a>
         <ul className="hidden items-center gap-7 font-mono text-[12px] uppercase tracking-widest md:flex">

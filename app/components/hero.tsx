@@ -1,4 +1,6 @@
-import { ArrowCurly, Asterisk, Burst, Eye, MarkerCircle, MarkerUnderline, Squiggle, Star } from "./decor";
+import Image from "next/image";
+import jillianTiara from "@/public/1750952078829.jpeg";
+import { ArrowCurly, Asterisk, Burst, MarkerCircle, MarkerUnderline, Squiggle, Star } from "./decor";
 
 export function Hero() {
   return (
@@ -18,7 +20,7 @@ export function Hero() {
         </div>
 
         {/* headline */}
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-7">
           <h1 className="font-display text-[54px] leading-[0.95] tracking-[-0.02em] sm:text-[72px] md:text-[88px] lg:text-[92px]">
             <span className="block font-black">Make LinkedIn</span>
             <span className="relative inline-block font-light italic">
@@ -52,46 +54,41 @@ export function Hero() {
             >
               or scroll &amp; judge first
             </a>
-            <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-ink-soft">
-              <span className="inline-block h-2 w-2 rounded-full bg-pink blink" />
-              cohort two · 7 spots left
-            </span>
           </div>
         </div>
 
-        {/* side column: the founder's banner riff + sticker */}
-        <aside className="relative lg:col-span-4">
-          <div className="wobble ink-border ink-shadow-blue bg-blue p-5 text-paper rotate-[2deg]">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-paper/70">
-              From the desk of your future self
-            </p>
-            <p className="mt-3 font-display text-[26px] font-black leading-tight">
-              It&apos;s just{" "}
-              <span className="italic font-light">content.</span>
-            </p>
-            <p className="mt-1 font-display text-[26px] font-black leading-tight">
-              Relax your <span className="italic font-light">butthole.</span>
-            </p>
-            <p className="mt-2 font-hand text-2xl text-yellow">
-              I mean it. Right now.
-            </p>
-            <div className="mt-4 flex items-center gap-2 border-t border-paper/30 pt-2 font-mono text-[10px] uppercase tracking-widest text-paper/70">
-              <Eye className="h-3 w-6 text-yellow" />
-              read by 0 recruiters and 3 actual friends
+        {/* side column: the founder, being a person + sticker */}
+        <aside className="relative lg:col-span-5">
+          {/* big taped polaroid — the founder, being a person */}
+          <figure className="wobble relative mx-auto w-full max-w-[260px] rotate-[2deg] ink-border ink-shadow bg-cream p-4 pb-5 sm:max-w-[300px] lg:mx-0 lg:max-w-[380px]">
+            <span
+              className="absolute -top-5 left-1/2 h-9 w-36 -translate-x-1/2 rotate-3 bg-yellow/70 ink-border"
+              aria-hidden="true"
+            />
+            <div className="relative aspect-[4/5] w-full overflow-hidden ink-border">
+              <Image
+                src={jillianTiara}
+                alt="Jillian Richardson grinning in a tiara and denim jacket"
+                placeholder="blur"
+                priority
+                fill
+                sizes="(max-width: 640px) 230px, (max-width: 1024px) 270px, 350px"
+                className="object-cover object-top"
+              />
             </div>
-          </div>
+            <figcaption className="mt-4 flex items-end justify-between gap-3 px-1">
+              <span className="font-hand text-3xl leading-none text-ink">
+                jillian, your guide. <span className="text-pink">tiara optional.</span>
+              </span>
+              <Star className="h-8 w-8 flex-none -rotate-12 text-pink" />
+            </figcaption>
+          </figure>
 
-          <div className="relative mt-5">
-            <ArrowCurly className="absolute -left-10 -top-4 h-12 w-12 -rotate-[20deg] text-ink hidden sm:block" />
-            <p className="font-hand text-xl leading-snug text-ink">
-              ←&nbsp;this used to be her LinkedIn banner.
-              <br />
-              now it&apos;s a whole pedagogy.
+          <div className="relative mt-6">
+            <ArrowCurly className="absolute -left-10 -top-5 h-12 w-12 -rotate-[20deg] text-ink hidden sm:block" />
+            <p className="font-hand text-2xl leading-snug text-ink">
+              ↑&nbsp;yes, that&apos;s really her. now it&apos;s a whole pedagogy.
             </p>
-          </div>
-
-          <div className="absolute -right-3 top-4 hidden rotate-[14deg] lg:block">
-            <Star className="h-9 w-9 text-pink" />
           </div>
         </aside>
 

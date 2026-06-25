@@ -70,7 +70,7 @@ export function Signup() {
           <div className="mt-10 flex items-center gap-4">
             <Star className="h-7 w-7 text-yellow" />
             <p className="font-hand text-2xl text-yellow">
-              ten spots. we mean it. last cohort sold out in 41 hours.
+              ten humans per group. we mean it.
             </p>
           </div>
 

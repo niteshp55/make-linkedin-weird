@@ -1,3 +1,5 @@
+import Image from "next/image";
+import cohortIRL from "@/public/1754328377936.jpeg";
 import { Heart, MarkerUnderline, Star } from "./decor";
 
 const stories = [
@@ -59,8 +61,8 @@ export function Stories() {
   return (
     <section id="stories" className="relative overflow-hidden border-t-2 border-ink bg-paper-deep">
       <div className="mx-auto max-w-6xl px-5 py-20">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
             <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft">
               Section 03 · Evidence Submitted
             </p>
@@ -71,11 +73,31 @@ export function Stories() {
                 <MarkerUnderline className="absolute -bottom-1 left-0 h-3 w-full text-blue" />
               </span>
             </h2>
+            <p className="mt-6 max-w-md font-hand text-2xl text-pink">
+              no faceless avatars, no &ldquo;industry leader&rdquo; bios. these
+              are people you could meet at a brunch — and that&apos;s them, by
+              the way. an actual cohort, off the timeline.
+            </p>
           </div>
-          <p className="max-w-md font-hand text-2xl text-pink">
-            no faceless avatars, no &ldquo;industry leader&rdquo; bios. these
-            are people you could meet at a brunch.
-          </p>
+
+          {/* big taped polaroid — a cohort, in the wild */}
+          <figure className="relative mx-auto w-full max-w-md rotate-[2deg] ink-border ink-shadow bg-cream p-4 pb-5 lg:col-span-6">
+            <span
+              className="absolute -top-5 left-1/2 h-9 w-36 -translate-x-1/2 -rotate-2 bg-pink/40 ink-border"
+              aria-hidden="true"
+            />
+            <Image
+              src={cohortIRL}
+              alt="A group of Make LinkedIn Weird cohort members out together, laughing"
+              placeholder="blur"
+              sizes="(max-width: 1024px) 92vw, 470px"
+              className="block h-auto w-full ink-border"
+            />
+            <figcaption className="mt-4 flex items-center justify-between px-1 font-mono text-[11px] uppercase tracking-widest text-ink-soft">
+              <span>cohort one · off the timeline</span>
+              <Star className="h-5 w-5 -rotate-12 text-pink" />
+            </figcaption>
+          </figure>
         </div>
 
         {/* polaroid wall */}

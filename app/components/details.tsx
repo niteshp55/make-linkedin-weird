@@ -1,3 +1,5 @@
+import Image from "next/image";
+import jillianPortrait from "@/public/1547859164785.jpeg";
 import { ArrowCurly, MarkerCircle, MarkerUnderline, Squiggle, Star } from "./decor";
 
 const included = [
@@ -32,6 +34,35 @@ export function Included() {
               It&apos;s an intimate, ten-person experience designed to actually
               get you posting. There is no pdf you download and forget about.
             </p>
+
+            {/* meet your guide */}
+            <div className="mt-8 flex flex-col items-start gap-6 ink-border ink-shadow bg-cream p-5 rotate-[-0.6deg] sm:flex-row sm:items-center">
+              <figure className="relative w-40 flex-none rotate-[-2deg] ink-border bg-paper p-2 pb-3 sm:w-52">
+                <span
+                  className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-2 bg-yellow/70"
+                  aria-hidden="true"
+                />
+                <Image
+                  src={jillianPortrait}
+                  alt="Jillian Richardson, founder and instructor, laughing"
+                  placeholder="blur"
+                  sizes="(max-width: 640px) 160px, 208px"
+                  className="block h-auto w-full ink-border"
+                />
+              </figure>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft">
+                  Your guide for 4 weeks
+                </p>
+                <p className="mt-1 font-display text-4xl font-black leading-none">
+                  Jillian.
+                </p>
+                <p className="mt-3 font-hand text-2xl leading-tight text-pink">
+                  the &ldquo;real human watching your face&rdquo; — that&apos;s
+                  her. on Zoom. every Thursday.
+                </p>
+              </div>
+            </div>
 
             <ul className="mt-10 space-y-5">
               {included.map((it, i) => (
